@@ -5,13 +5,19 @@ import io
 import pymupdf
 from PIL import Image
 import streamlit as st
+from pathlib import Path
+
+# Sube un nivel desde /workspaces/sapd/frontend hasta /workspaces/sapd
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 # Añade la raíz del proyecto al path de Python
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from src.convertidor_pdf import convertir_pdf_a_imagenes, cargar_imagen_directa
-from src.ia_vision_engine import procesar_pagina_parte_diario
-from src.gestor_excel import generar_excel_asistencia
+from backend.services.convertidor_pdf import convertir_pdf_a_imagenes, cargar_imagen_directa
+from backend.services.ia_vision_engine import procesar_pagina_parte_diario
+from backend.services.gestor_excel import generar_excel_asistencia
 
 st.set_page_config(
     page_title="Control de Asistencia - Régimen C. Civil",
@@ -23,8 +29,8 @@ st.set_page_config(
 # Cargar archivos CSS y JS externos
 def cargar_assets_interfaz():
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-    css_path = os.path.join(base_dir, 'assets', 'css', 'custom.css')
-    js_path = os.path.join(base_dir, 'assets', 'js', 'custom.js')
+    css_path = os.path.join(base_dir, 'frontend', 'assets', 'css', 'custom.css')
+    js_path = os.path.join(base_dir, 'frontend', 'assets', 'js', 'custom.js')
     
     if os.path.exists(css_path):
         with open(css_path, "r", encoding="utf-8") as f:

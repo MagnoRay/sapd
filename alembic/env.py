@@ -16,8 +16,8 @@ if BASE_DIR not in sys.path:
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 # 3. Importar metadata de modelos y URL de Neon desde src
-from src.db import get_database_url
-from src.models import Base
+from backend.db.db import get_database_url
+from backend.db.models import Base
 
 config = context.config
 

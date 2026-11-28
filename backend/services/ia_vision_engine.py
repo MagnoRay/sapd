@@ -3,10 +3,16 @@ import time
 from PIL import Image
 from google import genai
 from google.genai import types
+from pathlib import Path
+import sys
+
+ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 # Importar la configuración que ya lee st.secrets en Streamlit Cloud y .env en local
-from config.settings import GEMINI_API_KEY, MODEL_NAME
-from config.esquemas_pydantic import ParteDiarioPaginaEsquema
+from backend.config.settings import GEMINI_API_KEY, MODEL_NAME
+from backend.config.esquemas_pydantic import ParteDiarioPaginaEsquema
 
 def obtener_cliente_genai():
     """Inicializa el cliente de Gemini utilizando la API Key provista por settings.py."""
