@@ -62,7 +62,7 @@ def login_or_register_user(
                     gmail_email=clean_email,
                     google_sub=clean_sub,
                     full_name=(full_name or clean_email.split("@")[0]).strip(),
-                    role=UserRole.COMPANY_USER,
+                    role=UserRole.USER,
                     balance_pen=WELCOME_BONUS_PEN,
                     is_active=True,
                 )
@@ -70,13 +70,13 @@ def login_or_register_user(
                 db.flush()
 
                 bonus_transaction = Transaction(
-                    user_id=user.id,
-                    company_id=company.id,
-                    amount_pen=WELCOME_BONUS_PEN,
-                    payment_method="ADMIN_ADJUST",
-                    operation_ref="BONUS-WELCOME-50",
-                    status="APPROVED",
-                )
+                user_id=user.id,
+                company_id=company.id,
+                amount_pen=WELCOME_BONUS_PEN,
+                payment_method="ADMIN_ADJUST",
+                operation_ref="BONUS-WELCOME-50",
+                status="APPROVED",
+            )
                 db.add(bonus_transaction)
             else:
                 company = db.scalar(select(Company).where(Company.id == user.company_id))

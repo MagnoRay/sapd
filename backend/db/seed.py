@@ -35,7 +35,7 @@ def run_seed() -> None:
                 db.flush()
 
             # 2. Tarifa activa en PEN (exchange_rate = 1.000000 porque Gemini cobra en soles)
-            model_name = "gemini-2.5-flash"
+            model_name = "gemini-3.8-flash"
             active_pricing = db.scalar(
                 select(PricingConfig).where(
                     PricingConfig.model_name == model_name,

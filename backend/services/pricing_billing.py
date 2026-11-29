@@ -48,7 +48,7 @@ def _get_wallet_balance_pen(last_wallet: GeminiWalletLog | None) -> Decimal:
     return Decimal(str(val))
 
 
-def get_company_prompt_and_pricing(company_id: int, model_name: str = "gemini-2.5-flash") -> dict:
+def get_company_prompt_and_pricing(company_id: int, model_name: str = "gemini-3.8-flash") -> dict:
     """Obtiene el prompt configurado de la empresa y la tarifa activa en PEN."""
     with SessionLocal() as db:
         company = db.scalar(select(Company).where(Company.id == company_id))
@@ -122,7 +122,7 @@ def settle_tareo_usage_atomic(
     user_id: int,
     input_tokens: int,
     output_tokens: int,
-    model_name: str = "gemini-2.5-flash",
+    model_name: str = "gemini-3.8-flash",
 ) -> dict:
     """
     Calcula costos en PEN a partir de tokens reales y descuenta de forma atómica
