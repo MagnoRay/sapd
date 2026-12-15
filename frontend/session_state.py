@@ -28,8 +28,55 @@ def iniciar_sesion_usuario(gmail_email: str, google_sub: str, full_name: str) ->
     return refrescar_usuario_sesion() or auth
 
 
+def _sincronizar_desde_st_user() -> str | None:
+    """Si Streamlit ya autenticó con OIDC (st.user.is_logged_in), registra/carga el usuario en sesión."""
+    if not hasattr(st, "user") or not getattr(st.user, "is_logged_in", False):
+        return st.session_state.get("user_id")
+
+    google_email = (getattr(st.user, "email", "") or "").strip()
+    google_name = (getattr(st.user, "name", "") or "").strip()
+    google_sub = (getattr(st.user, "sub", "") or "").strip()
+
+    # Respaldo si el ID token de Auth0 no expuso 'email' en la raíz de st.user
+    if not google_email:
+        raw_user = getattr(st.user, "to_dict", lambda: {})() if hasattr(st.user, "to_dict") else {}
+        if isinstance(raw_user, dict):
+            google_email = (
+                raw_user.get("email")
+                or raw_user.get("preferred_username")
+                or raw_user.get("name")
+                or ""
+            ).strip()
+            google_name = (raw_user.get("name") or google_name).strip()
+            google_sub = (raw_user.get("sub") or google_sub).strip()
+
+    if not google_sub and google_email:
+        google_sub = google_email
+
+    if not google_email and google_sub:
+        google_email = f"{google_sub}@auth0.local"
+
+    if not google_email:
+        return st.session_state.get("user_id")
+
+    actual_email = (st.session_state.get("gmail_email") or "").strip()
+    actual_user_id = st.session_state.get("user_id")
+
+    if not actual_user_id or actual_email.lower() != google_email.lower():
+        from backend.services.auth_service import login_or_register_user
+
+        auth = login_or_register_user(
+            gmail_email=google_email,
+            google_sub=google_sub or google_email,
+            full_name=google_name or google_email,
+        )
+        st.session_state.update(auth)
+
+    return st.session_state.get("user_id")
+
+
 def refrescar_usuario_sesion() -> dict | None:
-    user_id = st.session_state.get("user_id")
+    user_id = _sincronizar_desde_st_user()
     if not user_id:
         return None
 
