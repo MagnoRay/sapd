@@ -121,13 +121,6 @@ def render_login_registro() -> None:
         st.markdown("## 👷‍♂️ Bienvenido a SAPD")
         st.caption("Inicia sesión o regístrate con tu cuenta de Google (Gmail) para acceder a tu cuenta.")
 
-        if hasattr(st, "user"):
-            st.caption(
-                f"Debug OIDC -> is_logged_in: {getattr(st.user, 'is_logged_in', None)} | "
-                f"email: {getattr(st.user, 'email', None)} | "
-                f"session user_id: {st.session_state.get('user_id')}"
-            )
-
         if _auth_oidc_listo() and hasattr(st, "user") and getattr(st.user, "is_logged_in", False):
             google_email = getattr(st.user, "email", "") or ""
             google_name = getattr(st.user, "name", "") or ""
