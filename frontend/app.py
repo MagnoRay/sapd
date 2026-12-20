@@ -22,7 +22,7 @@ from frontend.views import (
 )
 
 st.set_page_config(
-    page_title="Control de Asistencia - Régimen C. Civil",
+    page_title="SAPD",
     page_icon="👷‍♂️",
     layout="wide",
     initial_sidebar_state="expanded",

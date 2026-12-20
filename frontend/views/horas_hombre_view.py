@@ -14,10 +14,10 @@ from frontend.session_state import (
 
 
 def render_horas_hombre(usuario: dict) -> None:
-    st.title("👷‍♂️ Sistema Automatizado de Partes Diarios - Régimen C. Civil")
+    st.title("👷‍♂️ Partes Diarios - Régimen C. Civil")
     st.markdown(
         """
-        Sube los archivos PDF o imágenes de los Partes Diarios. El sistema extraerá de forma continua y segura los datos de cada página, consolidando **todos los trabajadores en un único Excel plano de 20 columnas**.
+        Sube tus PDFs o imágenes para extraer los datos y consolidarlos **Automáticamente en Excel**.
         """
     )
 
