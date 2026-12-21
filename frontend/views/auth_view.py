@@ -31,9 +31,6 @@ def _obtener_config_auth0() -> dict | None:
         if not (client_id and client_secret and redirect_uri and metadata_url):
             return None
 
-        if redirect_uri.endswith("/oauth2callback"):
-            redirect_uri = redirect_uri[: -len("/oauth2callback")] + "/"
-
         base_url = metadata_url.replace("/.well-known/openid-configuration", "").rstrip("/")
         return {
             "client_id": client_id,
