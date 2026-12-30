@@ -143,7 +143,7 @@ def render_login_registro() -> None:
 
             st.markdown(
                 f"""
-                <a href="{login_url}" target="_self" style="
+                <a href="{login_url}" target="_top" style="
                     display: block;
                     width: 100%;
                     text-align: center;
